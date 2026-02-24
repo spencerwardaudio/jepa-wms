@@ -20,10 +20,10 @@ logging:
   exp_name: gc_zeroshot_dist
   save_csv: true
   tqdm_silent: false
-  optional_plots: true
+  optional_plots: false # was true 
 model_kwargs:
   module_name: app.vjepa_wm.modelcustom.simu_env_planning.vit_enc_preds
-  checkpoint: jepa-latest.pth.tar
+  checkpoint: /home/jovyan/.cache/torch/hub/checkpoints/vm2m_lpips_dv2vits_vitldec_224_INet.pth.tar #jepa-latest.pth.tar
   pretrain_kwargs:
     grid_size: 16
     tubelet_size_enc: 1
@@ -192,7 +192,7 @@ planner:
   var_scale: 1.0
   num_act_stepped: 3
   repeat_actskip: false
-  decode_each_iteration: true
+  decode_each_iteration: false # was true
   distribute_planner: false
   planning_objective:
     objective_type: L2
